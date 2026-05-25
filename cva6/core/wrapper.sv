@@ -2,8 +2,9 @@ import ariane_pkg::*;
 module rvfi_wrapper(
     input   clk_i,
     input   rst_ni, 
-    output ariane_rvfi_pkg::rvfi_port_t rvfi_o
+    output ariane_rvfi_pkg::rvfi_port_t rvfi_o,
     // EE282_TODO: Add insn field
+    input logic [FETCH_WIDTH-1:0] instruction_i
 );
 
     ariane_axi::req_t    axi_req;
@@ -30,8 +31,9 @@ module rvfi_wrapper(
         .debug_req_i          ( debug_req_i               ),
         .rvfi_o               ( rvfi_o                    ),
         .axi_req_o            ( axi_req                   ),
-        .axi_resp_i           ( axi_resp                  )
+        .axi_resp_i           ( axi_resp                  ),
         // EE282_TODO: Add insn field
+        .instruction_i        ( instruction_i             )
     );
     
 endmodule

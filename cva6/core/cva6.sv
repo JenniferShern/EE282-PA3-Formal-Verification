@@ -55,6 +55,7 @@ module cva6 import ariane_pkg::*; #(
   // Can be left open when formal tracing is not needed.
   output ariane_rvfi_pkg::rvfi_port_t  rvfi_o,
   // EE282_TODO: Add insn field
+  input logic [FETCH_WIDTH-1:0]        instruction_i,
 `endif
   output cvxif_pkg::cvxif_req_t        cvxif_req_o,
   input  cvxif_pkg::cvxif_resp_t       cvxif_resp_i,
@@ -303,6 +304,7 @@ module cva6 import ariane_pkg::*; #(
     .fetch_entry_valid_o ( fetch_valid_if_id             ),
     .fetch_entry_ready_i ( fetch_ready_id_if             ),
     // EE282_TODO: Add insn field
+    .instruction_i       ( instruction_i                 ),
     .*
   );
  

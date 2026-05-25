@@ -43,6 +43,7 @@ module frontend import ariane_pkg::*; #(
   input  icache_dreq_o_t     icache_dreq_i,
 `ifdef RISCV_FORMAL
   // EE282_TODO: Add insn field
+  input logic [FETCH_WIDTH-1:0] instruction_i,
 `endif
   // instruction output port -> to processor back-end
   output fetch_entry_t       fetch_entry_o,       // fetch entry containing all relevant data for the ID stage
@@ -125,7 +126,7 @@ module frontend import ariane_pkg::*; #(
 `ifdef RISCV_FORMAL
       .valid_i             ( 1'b1                  ),
       // EE282_TODO: Add insn field
-      .data_i              ( `TODO_IMPLEMENT       ),
+      .data_i              ( instruction_i         ),
 `else
       .valid_i             ( icache_valid_q        ),
       .data_i              ( icache_data_q         ),
